@@ -23,6 +23,51 @@ export const routes: Routes = [
           import('./pages/appointments/appointments.routes').then((m) => m.AppointmentsRoutes),
       },
       {
+        path: 'appointment-reasons',
+        loadChildren: () =>
+          import('./pages/appointment-reasons/appointment-reasons.routes').then((m) => m.AppointmentReasonsRoutes),
+      },
+      {
+        path: 'diagnosticos',
+        loadChildren: () =>
+          import('./pages/diagnosticos/diagnosticos.routes').then((m) => m.DiagnosticosRoutes),
+      },
+      {
+        path: 'habitos',
+        loadChildren: () =>
+          import('./pages/habitos/habitos.routes').then((m) => m.HabitosRoutes),
+      },
+      {
+        path: 'pagos',
+        loadChildren: () =>
+          import('./pages/pagos/pagos.routes').then((m) => m.PagosRoutes),
+      },
+      {
+        path: 'productos',
+        loadChildren: () =>
+          import('./pages/productos/productos.routes').then((m) => m.ProductosRoutes),
+      },
+      {
+        path: 'tooth-conditions',
+        loadChildren: () =>
+          import('./pages/tooth-conditions/tooth-conditions.routes').then((m) => m.ToothConditionsRoutes),
+      },
+      {
+        path: 'teeth',
+        loadChildren: () =>
+          import('./pages/teeth/teeth.routes').then((m) => m.TeethRoutes),
+      },
+      {
+        path: 'tooth-surfaces',
+        loadChildren: () =>
+          import('./pages/tooth-surfaces/tooth-surfaces.routes').then((m) => m.ToothSurfacesRoutes),
+      },
+      {
+        path: 'treatments',
+        loadChildren: () =>
+          import('./pages/treatments/treatments.routes').then((m) => m.TreatmentsRoutes),
+      },
+      {
         path: 'starter',
         loadChildren: () =>
           import('./pages/pages.routes').then((m) => m.PagesRoutes),

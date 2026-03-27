@@ -1,0 +1,84 @@
+<div class="p-6 space-y-6 animate-in fade-in duration-500">
+  <!-- Header Section -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-8 rounded-3xl shadow-2xl relative overflow-hidden text-white">
+    <div class="relative z-10">
+      <h1 class="text-3xl font-bold tracking-tight">
+        <span class="bg-linear-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent underline decoration-blue-500/30">Catálogo Anatómico</span>
+      </h1>
+      <p class="text-slate-400 mt-2 max-w-md font-medium">Gestiona el listado de piezas dentales según la nomenclatura internacional.</p>
+    </div>
+    
+    <div class="flex items-center gap-4 relative z-10">
+      <button (click)="onAdd()" 
+              class="flex items-center gap-2 px-6 py-3 bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-2xl shadow-xl shadow-blue-500/20 transition-all duration-300 transform hover:scale-[1.02] font-semibold group">
+        <i-tabler name="plus" class="w-5 h-5 group-hover:rotate-90 transition-transform duration-300"></i-tabler>
+        Añadir Pieza
+      </button>
+    </div>
+
+    <!-- Decorative Elements -->
+    <div class="absolute -top-12 -right-12 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-8 -left-8 w-48 h-48 bg-indigo-600/10 rounded-full blur-2xl"></div>
+  </div>
+
+  <!-- Table Section -->
+  <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden relative">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50/50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
+            <th class="px-6 py-5 border-b border-slate-100 dark:border-slate-700 w-24 text-center">Nº</th>
+            <th class="px-6 py-5 border-b border-slate-100 dark:border-slate-700">Nombre de la Pieza Dental</th>
+            <th class="px-6 py-5 border-b border-slate-100 dark:border-slate-700 text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+          <tr *ngFor="let tooth of store.teeth()" 
+              class="group hover:bg-slate-50/80 dark:hover:bg-slate-900/40 transition-all duration-200">
+            <td class="px-6 py-5 text-center">
+              <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 font-bold text-sm">
+                {{ tooth.number }}
+              </span>
+            </td>
+            <td class="px-6 py-5 font-bold text-slate-800 dark:text-slate-200">
+              {{ tooth.name }}
+            </td>
+            <td class="px-6 py-5 text-right">
+              <div class="flex items-center justify-end gap-1">
+                <button (click)="onEdit(tooth)" 
+                        class="p-2.5 hover:bg-blue-50 dark:hover:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-xl transition-all duration-200"
+                        matTooltip="Editar pieza">
+                  <i-tabler name="edit" class="w-5 h-5"></i-tabler>
+                </button>
+                <button (click)="onDelete(tooth)" 
+                        class="p-2.5 hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 dark:text-red-400 rounded-xl transition-all duration-200"
+                        matTooltip="Eliminar pieza">
+                  <i-tabler name="trash" class="w-5 h-5"></i-tabler>
+                </button>
+              </div>
+            </td>
+          </tr>
+          
+          <!-- Empty State -->
+          <tr *ngIf="store.teeth().length === 0 && !store.loading()">
+            <td colspan="3" class="px-6 py-32 text-center text-slate-400">
+              <div class="flex flex-col items-center gap-4">
+                <i-tabler name="package" class="w-12 h-12 opacity-20"></i-tabler>
+                <p class="font-medium">No hay piezas dentales en el catálogo.</p>
+                <button (click)="onAdd()" class="text-blue-600 dark:text-blue-400 font-bold hover:underline">Registrar pieza manual</button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div *ngIf="store.loading()" class="absolute inset-0 bg-white/60 dark:bg-slate-800/60 flex items-center justify-center z-20 backdrop-blur-[1px]">
+      <div class="flex flex-col items-center gap-3">
+        <mat-spinner diameter="40" strokeWidth="3"></mat-spinner>
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-widest animate-pulse">Obteniendo anatomía...</div>
+      </div>
+    </div>
+  </div>
+</div>

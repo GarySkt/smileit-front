@@ -1,0 +1,34 @@
+<h2 mat-dialog-title class="bg-linear-to-r from-cyan-600 to-blue-600 bg-clip-text text-transparent font-bold text-2xl">
+  {{ isEditMode ? 'Editar Condición' : 'Nueva Condición Dental' }}
+</h2>
+
+<mat-dialog-content class="pt-4">
+  <form [formGroup]="conditionForm" class="space-y-6">
+    <!-- Name -->
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Nombre de la Condición</mat-label>
+      <input matInput formControlName="name" placeholder="Ej. Caries, Sano, Ausente...">
+      <mat-hint>Este nombre se usará en el odontograma.</mat-hint>
+      <mat-error *ngIf="conditionForm.get('name')?.hasError('required')">El nombre es obligatorio</mat-error>
+      <mat-error *ngIf="conditionForm.get('name')?.hasError('minlength')">El nombre debe tener al menos 2 caracteres</mat-error>
+    </mat-form-field>
+
+    <!-- Error message from store -->
+    <div *ngIf="store.error()" class="p-4 bg-red-50 dark:bg-red-900/20 text-red-600 rounded-2xl text-sm border border-red-100 dark:border-red-900/30">
+      {{ store.error() }}
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="pb-6 px-6 gap-3">
+  <button mat-stroked-button (click)='onCancel()' class="px-6 rounded-xl border-slate-200 dark:border-slate-700 font-medium text-slate-600 dark:text-slate-400">
+    Cancelar
+  </button>
+  <button mat-flat-button 
+          [disabled]="conditionForm.invalid || store.loading()"
+          (click)="onSubmit()"
+          class="px-8 py-2 bg-linear-to-r from-cyan-600 to-blue-600 text-white rounded-xl shadow-lg font-semibold min-w-[140px]">
+    <span *ngIf="!store.loading()">{{ isEditMode ? 'Guardar Cambios' : 'Añadir Condición' }}</span>
+    <mat-spinner diameter="20" *ngIf="store.loading()"></mat-spinner>
+  </button>
+</mat-dialog-actions>

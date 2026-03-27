@@ -12,7 +12,7 @@ import { DeleteDialogComponent } from '../apps/delete-dialog/delete-dialog.compo
 @Component({
   selector: 'app-pacientes-list',
   standalone: true,
-  imports: [CommonModule, MaterialModule, TablerIconsModule, PatientFormDialogComponent, DeleteDialogComponent],
+  imports: [CommonModule, MaterialModule, TablerIconsModule],
   templateUrl: './pacientes-list.component.html',
   styleUrl: './pacientes-list.component.scss'
 })

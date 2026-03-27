@@ -27,19 +27,20 @@
 
       <!-- Navigation -->
       <div class="flex items-center gap-1">
-        <button mwlCalendarPreviousView [view]="view()" [(viewDate)]="viewDate" (viewDateChange)="closeOpenMonthViewDay()"
+        <button mwlCalendarPreviousView [view]="view()" [viewDate]="viewDate()" (viewDateChange)="viewDate.set($event); closeOpenMonthViewDay()"
                 class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors">
           <i-tabler name="chevron-left" class="w-5 h-5"></i-tabler>
         </button>
-        <button mwlCalendarToday [(viewDate)]="viewDate"
+        <button mwlCalendarToday [viewDate]="viewDate()" (viewDateChange)="viewDate.set($event)"
                 class="px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-sm font-bold transition-colors">Hoy</button>
-        <button mwlCalendarNextView [view]="view()" [(viewDate)]="viewDate" (viewDateChange)="closeOpenMonthViewDay()"
+        <button mwlCalendarNextView [view]="view()" [viewDate]="viewDate()" (viewDateChange)="viewDate.set($event); closeOpenMonthViewDay()"
                 class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors">
           <i-tabler name="chevron-right" class="w-5 h-5"></i-tabler>
         </button>
       </div>
 
-      <button class="flex items-center gap-2 px-6 py-2 bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl shadow-lg shadow-blue-200 dark:shadow-none transition-all duration-200 transform hover:scale-[1.02] font-semibold ml-auto md:ml-4">
+      <button (click)="onAdd()" 
+              class="flex items-center gap-2 px-6 py-2 bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl shadow-lg shadow-blue-200 dark:shadow-none transition-all duration-200 transform hover:scale-[1.02] font-semibold ml-auto md:ml-4">
         <i-tabler name="plus" class="w-5 h-5"></i-tabler>
         Nueva Cita
       </button>

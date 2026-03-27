@@ -1,0 +1,89 @@
+<h2 mat-dialog-title class="bg-linear-to-r from-orange-600 to-amber-600 bg-clip-text text-transparent font-bold text-2xl">
+  {{ isEditMode ? 'Editar Hábitos' : 'Nuevo Registro de Hábitos' }}
+</h2>
+
+<mat-dialog-content class="pt-4">
+  <form [formGroup]="habitForm" class="space-y-6">
+    <!-- Patient Selection -->
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Paciente</mat-label>
+      <input type="text" placeholder="Buscar paciente..." matInput formControlName="patient_id" [matAutocomplete]="auto">
+      <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayPatient">
+        <mat-option *ngFor="let patient of patientStore.patients()" [value]="patient">
+          {{ patient.name }} {{ patient.last_name }} (DNI: {{ patient.dni }})
+        </mat-option>
+      </mat-autocomplete>
+      <mat-error *ngIf="habitForm.get('patient_id')?.hasError('required')">Debe seleccionar un paciente</mat-error>
+    </mat-form-field>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Dental Hygiene Section -->
+      <div class="space-y-4 p-5 bg-slate-50 dark:bg-slate-900/40 rounded-3xl border border-slate-100 dark:border-slate-800">
+        <h3 class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+          <i-tabler name="dental" class="w-5 h-5 text-orange-500"></i-tabler>
+          Higiene Dental
+        </h3>
+        
+        <mat-form-field appearance="outline" class="w-full">
+          <mat-label>Cepillados por día</mat-label>
+          <input type="number" matInput formControlName="brushings_per_day">
+        </mat-form-field>
+
+        <div class="flex flex-col gap-3">
+          <mat-checkbox formControlName="uses_dental_floss">Usa hilo dental</mat-checkbox>
+          <mat-form-field appearance="outline" class="w-full" *ngIf="habitForm.get('uses_dental_floss')?.value">
+            <mat-label>Frecuencia de hilo dental</mat-label>
+            <input matInput formControlName="floss_frequency">
+          </mat-form-field>
+
+          <mat-checkbox formControlName="uses_mouthwash">Usa enjuague bucal</mat-checkbox>
+          <mat-form-field appearance="outline" class="w-full" *ngIf="habitForm.get('uses_mouthwash')?.value">
+            <mat-label>Frecuencia de enjuague</mat-label>
+            <input matInput formControlName="mouthwash_frequency">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <!-- General Habits Section -->
+      <div class="space-y-4 p-5 bg-slate-50 dark:bg-slate-900/40 rounded-3xl border border-slate-100 dark:border-slate-800">
+        <h3 class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+          <i-tabler name="heart-rate-monitor" class="w-5 h-5 text-amber-500"></i-tabler>
+          Hábitos Generales
+        </h3>
+
+        <div class="grid grid-cols-1 gap-4">
+          <mat-checkbox formControlName="smoking">Tabaquismo</mat-checkbox>
+          <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Consumo de Alcohol</mat-label>
+            <input matInput formControlName="alcohol_consumption" placeholder="Ej. Social, Frecuente...">
+          </mat-form-field>
+          
+          <div class="grid grid-cols-2 gap-2">
+            <mat-checkbox formControlName="bruxism">Bruxismo</mat-checkbox>
+            <mat-checkbox formControlName="mouth_breathing">Respiración bucal</mat-checkbox>
+            <mat-checkbox formControlName="lip_biting">Succión labial</mat-checkbox>
+            <mat-checkbox formControlName="nail_biting">Onicofagia (Uñas)</mat-checkbox>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error message from store -->
+    <div *ngIf="store.error()" class="p-4 bg-red-50 dark:bg-red-900/20 text-red-600 rounded-2xl text-sm border border-red-100 dark:border-red-900/30">
+      {{ store.error() }}
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="pb-6 px-6 gap-3">
+  <button mat-stroked-button (click)="onCancel()" class="px-6 rounded-xl border-slate-200 dark:border-slate-700">
+    Cancelar
+  </button>
+  <button mat-flat-button 
+          [disabled]="habitForm.invalid || store.loading()"
+          (click)="onSubmit()"
+          class="px-8 py-2 bg-linear-to-r from-orange-600 to-amber-600 text-white rounded-xl shadow-lg font-semibold min-w-[140px]">
+    <span *ngIf="!store.loading()">{{ isEditMode ? 'Guardar Cambios' : 'Registrar Hábitos' }}</span>
+    <mat-spinner diameter="20" *ngIf="store.loading()"></mat-spinner>
+  </button>
+</mat-dialog-actions>

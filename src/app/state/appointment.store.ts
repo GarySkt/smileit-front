@@ -37,7 +37,10 @@ export class AppointmentStore {
     this.citasService.listAppointments().pipe(
       tap({
         next: (appointments) => this.state.update(s => ({ ...s, appointments })),
-        error: (err) => this.state.update(s => ({ ...s, error: 'Error al cargar citas.' })),
+        error: (err) => {
+          const message = err.error?.message || 'Error al cargar citas.';
+          this.state.update(s => ({ ...s, error: message }));
+        },
       }),
       finalize(() => this.state.update(s => ({ ...s, loading: false })))
     ).subscribe();
@@ -52,6 +55,60 @@ export class AppointmentStore {
     ).subscribe();
   }
 
+  createReason(reason: AppointmentReason) {
+    this.state.update(s => ({ ...s, loading: true, error: null }));
+    return this.citasService.createReason(reason).pipe(
+      tap({
+        next: (newReason) => {
+          this.state.update(s => ({
+            ...s,
+            reasons: [...s.reasons, newReason]
+          }));
+        },
+        error: (err) => {
+          const message = err.error?.message || 'Error al crear motivo.';
+          this.state.update(s => ({ ...s, error: message }));
+        },
+      }),
+      finalize(() => this.state.update(s => ({ ...s, loading: false })))
+    );
+  }
+
+  updateReason(id: string, reason: Partial<AppointmentReason>) {
+    this.state.update(s => ({ ...s, loading: true, error: null }));
+    return this.citasService.updateReason(id, reason).pipe(
+      tap({
+        next: (updated) => {
+          this.state.update(s => ({
+            ...s,
+            reasons: s.reasons.map(r => r.id === id ? updated : r)
+          }));
+        },
+        error: (err) => {
+          const message = err.error?.message || 'Error al actualizar motivo.';
+          this.state.update(s => ({ ...s, error: message }));
+        },
+      }),
+      finalize(() => this.state.update(s => ({ ...s, loading: false })))
+    );
+  }
+
+  deleteReason(id: string) {
+    this.state.update(s => ({ ...s, loading: true, error: null }));
+    return this.citasService.deleteReason(id).pipe(
+      tap({
+        next: () => {
+          this.state.update(s => ({
+            ...s,
+            reasons: s.reasons.filter(r => r.id !== id)
+          }));
+        },
+        error: (err) => this.state.update(s => ({ ...s, error: 'Error al eliminar motivo.' })),
+      }),
+      finalize(() => this.state.update(s => ({ ...s, loading: false })))
+    );
+  }
+
   createAppointment(appointment: Appointment) {
     this.state.update(s => ({ ...s, loading: true, error: null }));
     return this.citasService.createAppointment(appointment).pipe(
@@ -62,15 +119,19 @@ export class AppointmentStore {
             appointments: [...s.appointments, newAppointment] 
           }));
         },
-        error: (err) => this.state.update(s => ({ ...s, error: 'Error al crear cita.' })),
+        error: (err) => {
+          const message = err.error?.message || 'Error al crear cita.';
+          const details = err.error?.errors ? Object.values(err.error.errors).flat().join(' ') : '';
+          this.state.update(s => ({ ...s, error: `${message} ${details}` }));
+        },
       }),
       finalize(() => this.state.update(s => ({ ...s, loading: false })))
     );
   }
 
-  updateStatus(id: string, status: string) {
+  updateAppointment(id: string, appointment: Partial<Appointment>) {
     this.state.update(s => ({ ...s, loading: true, error: null }));
-    return this.citasService.updateAppointment(id, { status }).pipe(
+    return this.citasService.updateAppointment(id, appointment).pipe(
       tap({
         next: (updated) => {
           this.state.update(s => ({
@@ -78,7 +139,27 @@ export class AppointmentStore {
             appointments: s.appointments.map(a => a.id === id ? updated : a)
           }));
         },
-        error: (err) => this.state.update(s => ({ ...s, error: 'Error al actualizar estado.' })),
+        error: (err) => {
+          const message = err.error?.message || 'Error al actualizar cita.';
+          const details = err.error?.errors ? Object.values(err.error.errors).flat().join(' ') : '';
+          this.state.update(s => ({ ...s, error: `${message} ${details}` }));
+        },
+      }),
+      finalize(() => this.state.update(s => ({ ...s, loading: false })))
+    );
+  }
+
+  deleteAppointment(id: string) {
+    this.state.update(s => ({ ...s, loading: true, error: null }));
+    return this.citasService.deleteAppointment(id).pipe(
+      tap({
+        next: () => {
+          this.state.update(s => ({
+            ...s,
+            appointments: s.appointments.filter(a => a.id !== id)
+          }));
+        },
+        error: (err) => this.state.update(s => ({ ...s, error: 'Error al eliminar cita.' })),
       }),
       finalize(() => this.state.update(s => ({ ...s, loading: false })))
     );

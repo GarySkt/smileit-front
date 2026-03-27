@@ -1,0 +1,93 @@
+<div class="p-6 space-y-6 animate-in fade-in duration-500">
+  <!-- Header Section -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-8 rounded-3xl shadow-2xl relative overflow-hidden">
+    <div class="relative z-10">
+      <h1 class="text-3xl font-bold text-white tracking-tight flex items-center gap-3">
+        <span class="bg-linear-to-r from-indigo-400 to-violet-400 bg-clip-text text-transparent">Motivos de Citas</span>
+      </h1>
+      <p class="text-slate-400 mt-2 max-w-md font-medium">Gestiona los motivos de consulta disponibles para la programación de citas.</p>
+    </div>
+    
+    <div class="flex items-center gap-4 relative z-10">
+      <button (click)="onAdd()" 
+              class="flex items-center gap-2 px-6 py-3 bg-linear-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white rounded-2xl shadow-xl shadow-indigo-500/20 transition-all duration-300 transform hover:scale-[1.02] active:scale-95 font-semibold group">
+        <i-tabler name="plus" class="w-5 h-5 group-hover:rotate-90 transition-transform duration-300"></i-tabler>
+        Nuevo Motivo
+      </button>
+    </div>
+
+    <!-- Decorative Elements -->
+    <div class="absolute -top-12 -right-12 w-64 h-64 bg-indigo-600/10 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-8 -left-8 w-48 h-48 bg-violet-600/10 rounded-full blur-2xl"></div>
+  </div>
+
+  <!-- Reasons Table -->
+  <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden transition-all duration-300 hover:shadow-md">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50/50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
+            <th class="px-6 py-5">Nombre del Motivo</th>
+            <th class="px-6 py-5">Estado</th>
+            <th class="px-6 py-5 text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+          <tr *ngFor="let reason of store.reasons()" 
+              class="group hover:bg-slate-50/80 dark:hover:bg-slate-900/40 transition-all duration-200">
+            <td class="px-6 py-5">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold">
+                  {{ reason.name?.charAt(0) }}
+                </div>
+                <div class="font-bold text-slate-800 dark:text-slate-200">{{ reason.name }}</div>
+              </div>
+            </td>
+            <td class="px-6 py-5">
+              <span [class]="reason.active ? 'bg-emerald-50 text-emerald-700 border-emerald-100 dark:bg-emerald-900/30 dark:text-emerald-400 dark:border-emerald-800/50' : 'bg-slate-50 text-slate-600 border-slate-100 dark:bg-slate-900/50 dark:text-slate-400 dark:border-slate-800'"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors inline-flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full" [class.bg-emerald-500]="reason.active" [class.bg-slate-400]="!reason.active"></span>
+                {{ reason.active ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+            <td class="px-6 py-5 text-right">
+              <div class="flex items-center justify-end gap-2 transition-opacity">
+                <button (click)="onEdit(reason)" 
+                        class="p-2.5 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-xl transition-all duration-200 group/btn" title="Editar">
+                  <i-tabler name="edit" class="w-5 h-5 group-hover/btn:scale-110 transition-transform"></i-tabler>
+                </button>
+                <button (click)="onDelete(reason)" 
+                        class="p-2.5 hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 dark:text-red-400 rounded-xl transition-all duration-200 group/btn" title="Eliminar">
+                  <i-tabler name="trash" class="w-5 h-5 group-hover/btn:scale-110 transition-transform"></i-tabler>
+                </button>
+              </div>
+            </td>
+          </tr>
+          
+          <!-- Empty State -->
+          <tr *ngIf="store.reasons().length === 0 && !store.loading()">
+            <td colspan="3" class="px-6 py-20 text-center">
+              <div class="flex flex-col items-center gap-4 animate-in fade-in slide-in-from-bottom-4 duration-700">
+                <div class="w-20 h-20 bg-slate-50 dark:bg-slate-900/50 rounded-full flex items-center justify-center text-slate-300 dark:text-slate-700">
+                  <i-tabler name="clipboard-text" class="w-10 h-10"></i-tabler>
+                </div>
+                <div class="space-y-1">
+                  <h3 class="text-lg font-bold text-slate-800 dark:text-slate-200">No hay motivos</h3>
+                  <p class="text-sm text-slate-500 dark:text-slate-400">Comienza agregando un nuevo motivo de cita.</p>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Loading State Overlay -->
+    <div *ngIf="store.loading()" class="absolute inset-0 bg-white/60 dark:bg-slate-800/60 backdrop-blur-[1px] flex items-center justify-center z-20 animate-in fade-in duration-300">
+      <div class="flex flex-col items-center gap-4 p-8 bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-800">
+        <div class="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+        <div class="text-sm font-bold text-slate-800 dark:text-slate-200 italic">Sincronizando motivos...</div>
+      </div>
+    </div>
+  </div>
+</div>

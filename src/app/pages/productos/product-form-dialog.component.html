@@ -1,0 +1,57 @@
+<h2 mat-dialog-title class="bg-linear-to-r from-teal-600 to-emerald-600 bg-clip-text text-transparent font-bold text-2xl">
+  {{ isEditMode ? 'Editar Producto' : 'Añadir Nuevo Producto' }}
+</h2>
+
+<mat-dialog-content class="pt-4">
+  <form [formGroup]="productForm" class="space-y-6">
+    <!-- Name -->
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Nombre del Producto</mat-label>
+      <input matInput formControlName="name" placeholder="Ej. Resina Compuesta">
+      <mat-error *ngIf="productForm.get('name')?.hasError('required')">El nombre es obligatorio</mat-error>
+      <mat-error *ngIf="productForm.get('name')?.hasError('minlength')">El nombre debe tener al menos 3 caracteres</mat-error>
+    </mat-form-field>
+
+    <!-- Description -->
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Descripción</mat-label>
+      <textarea matInput formControlName="description" rows="3" placeholder="Detalles del producto..."></textarea>
+    </mat-form-field>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Price -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Precio Unitario</mat-label>
+        <span matPrefix class="pr-1 text-slate-400">$</span>
+        <input type="number" matInput formControlName="price" placeholder="0.00">
+        <mat-error *ngIf="productForm.get('price')?.hasError('required')">El precio es obligatorio</mat-error>
+        <mat-error *ngIf="productForm.get('price')?.hasError('min')">El precio no puede ser negativo</mat-error>
+      </mat-form-field>
+
+      <!-- Stock -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Stock Disponible</mat-label>
+        <input type="number" matInput formControlName="stock" placeholder="0">
+        <mat-error *ngIf="productForm.get('stock')?.hasError('min')">El stock no puede ser negativo</mat-error>
+      </mat-form-field>
+    </div>
+
+    <!-- Error message from store -->
+    <div *ngIf="store.error()" class="p-4 bg-red-50 dark:bg-red-900/20 text-red-600 rounded-2xl text-sm border border-red-100 dark:border-red-900/30">
+      {{ store.error() }}
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="pb-6 px-6 gap-3">
+  <button mat-stroked-button (click)="onCancel()" class="px-6 rounded-xl border-slate-200 dark:border-slate-700">
+    Cancelar
+  </button>
+  <button mat-flat-button 
+          [disabled]="productForm.invalid || store.loading()"
+          (click)="onSubmit()"
+          class="px-8 py-2 bg-linear-to-r from-teal-600 to-emerald-600 text-white rounded-xl shadow-lg font-semibold min-w-[140px]">
+    <span *ngIf="!store.loading()">{{ isEditMode ? 'Guardar Cambios' : 'Añadir Producto' }}</span>
+    <mat-spinner diameter="20" *ngIf="store.loading()"></mat-spinner>
+  </button>
+</mat-dialog-actions>

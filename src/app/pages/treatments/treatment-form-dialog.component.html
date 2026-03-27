@@ -1,0 +1,57 @@
+<h2 mat-dialog-title class="bg-linear-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent font-bold text-2xl">
+  {{ isEditMode ? 'Editar Tratamiento' : 'Añadir Nuevo Tratamiento' }}
+</h2>
+
+<mat-dialog-content class="pt-4">
+  <form [formGroup]="treatmentForm" class="space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Name -->
+      <mat-form-field appearance="outline" class="col-span-2 w-full">
+        <mat-label>Nombre del Tratamiento</mat-label>
+        <input matInput formControlName="name" placeholder="Ej. Profilaxis, Endodoncia...">
+        <mat-error *ngIf="treatmentForm.get('name')?.hasError('required')">El nombre es obligatorio</mat-error>
+        <mat-error *ngIf="treatmentForm.get('name')?.hasError('minlength')">Mínimo 3 caracteres</mat-error>
+      </mat-form-field>
+
+      <!-- Duration -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Duración Estimada (min)</mat-label>
+        <input matInput formControlName="estimated_duration_minutes" type="number" placeholder="Ej. 30, 60...">
+        <mat-icon matSuffix class="text-slate-400">schedule</mat-icon>
+        <mat-error *ngIf="treatmentForm.get('estimated_duration_minutes')?.hasError('required')">Requerido</mat-error>
+        <mat-error *ngIf="treatmentForm.get('estimated_duration_minutes')?.hasError('pattern')">Solo números</mat-error>
+      </mat-form-field>
+
+      <!-- Active Status -->
+      <div class="flex items-center px-4 h-[56px] border border-slate-200 dark:border-slate-700 rounded-xl">
+        <mat-slide-toggle formControlName="active" color="primary">
+          <span class="text-sm font-medium text-slate-600 dark:text-slate-400">Tratamiento Activo</span>
+        </mat-slide-toggle>
+      </div>
+
+      <!-- Description -->
+      <mat-form-field appearance="outline" class="col-span-2 w-full">
+        <mat-label>Descripción / Observaciones</mat-label>
+        <textarea matInput formControlName="description" rows="3" placeholder="Detalles sobre el procedimiento..."></textarea>
+      </mat-form-field>
+    </div>
+
+    <!-- Error message from store -->
+    <div *ngIf="store.error()" class="p-4 bg-red-50 dark:bg-red-900/20 text-red-600 rounded-2xl text-sm border border-red-100 dark:border-red-900/30">
+      {{ store.error() }}
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="pb-6 px-6 gap-3">
+  <button mat-stroked-button (click)="onCancel()" class="px-6 rounded-xl border-slate-200 dark:border-slate-700 font-medium">
+    Cancelar
+  </button>
+  <button mat-flat-button 
+          [disabled]="treatmentForm.invalid || store.loading()"
+          (click)="onSubmit()"
+          class="px-8 py-2 bg-linear-to-r from-emerald-600 to-teal-600 text-white rounded-xl shadow-lg font-semibold min-w-[140px]">
+    <span *ngIf="!store.loading()">{{ isEditMode ? 'Guardar Cambios' : 'Añadir Tratamiento' }}</span>
+    <mat-spinner diameter="20" *ngIf="store.loading()"></mat-spinner>
+  </button>
+</mat-dialog-actions>

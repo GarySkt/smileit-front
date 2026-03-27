@@ -74,13 +74,58 @@ export const navItems: NavItem[] = [
   },
   {
     displayName: 'Pacientes',
-    iconName: 'solar:users-group-rounded-duotone',
+    iconName: 'solar:users-group-rounded-line-duotone',
     route: 'pacientes',
   },
   {
     displayName: 'Citas',
     iconName: 'solar:calendar-mark-line-duotone',
     route: 'appointments',
+  },
+  {
+    displayName: 'Motivos de Citas',
+    iconName: 'solar:clipboard-list-line-duotone',
+    route: 'appointment-reasons',
+  },
+  {
+    displayName: 'Diagnósticos',
+    iconName: 'solar:notes-line-duotone',
+    route: 'diagnosticos',
+  },
+  {
+    displayName: 'Hábitos',
+    iconName: 'solar:clipboard-check-line-duotone',
+    route: 'habitos',
+  },
+  {
+    displayName: 'Pagos',
+    iconName: 'solar:dollar-minimalistic-line-duotone',
+    route: 'pagos',
+  },
+  {
+    displayName: 'Productos',
+    iconName: 'solar:box-line-duotone',
+    route: 'productos',
+  },
+  {
+    displayName: 'Condiciones',
+    iconName: 'solar:settings-line-duotone',
+    route: 'tooth-conditions',
+  },
+  {
+    displayName: 'Dientes',
+    iconName: 'solar:smile-circle-line-duotone',
+    route: 'teeth',
+  },
+  {
+    displayName: 'Superficies',
+    iconName: 'solar:layers-minimalistic-line-duotone',
+    route: 'tooth-surfaces',
+  },
+  {
+    displayName: 'Tratamientos',
+    iconName: 'solar:clipboard-heart-line-duotone',
+    route: 'treatments',
   },
   {
     divider: true,

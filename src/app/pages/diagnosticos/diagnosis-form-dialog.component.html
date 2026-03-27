@@ -1,0 +1,58 @@
+<h2 mat-dialog-title class="bg-linear-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent font-bold text-2xl">
+  {{ isEditMode ? 'Editar Diagnóstico' : 'Nuevo Diagnóstico Clínico' }}
+</h2>
+
+<mat-dialog-content class="pt-4">
+  <form [formGroup]="diagnosisForm" class="space-y-4">
+    <!-- Patient Selection (Autocomplete) -->
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Paciente</mat-label>
+      <input type="text"
+             placeholder="Buscar paciente por nombre..."
+             matInput
+             formControlName="patient_id"
+             [matAutocomplete]="auto">
+      <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayPatient">
+        <mat-option *ngFor="let patient of patientStore.patients()" [value]="patient">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-800">{{ patient.name }} {{ patient.last_name }}</span>
+            <span class="text-xs text-slate-400">DNI: {{ patient.dni }}</span>
+          </div>
+        </mat-option>
+      </mat-autocomplete>
+      <mat-error *ngIf="diagnosisForm.get('patient_id')?.hasError('required')">Debe seleccionar un paciente</mat-error>
+    </mat-form-field>
+
+    <!-- Clinical Diagnosis -->
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Diagnóstico Clínico</mat-label>
+      <textarea matInput 
+                formControlName="clinical_diagnosis" 
+                rows="4" 
+                placeholder="Describa el diagnóstico clínico detalladamente..."></textarea>
+      <mat-error *ngIf="diagnosisForm.get('clinical_diagnosis')?.hasError('required')">El diagnóstico clínico es obligatorio</mat-error>
+    </mat-form-field>
+
+    <!-- Error message from store -->
+    <div *ngIf="store.error()" class="p-4 bg-red-50 dark:bg-red-900/20 text-red-600 rounded-2xl text-sm border border-red-100 dark:border-red-900/30 animate-in fade-in slide-in-from-top-2 duration-300">
+      <div class="flex items-center gap-2 font-bold mb-1">
+        <i-tabler name="exclamation-circle" class="w-4 h-4"></i-tabler>
+        <span>Error en la validación</span>
+      </div>
+      {{ store.error() }}
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="pb-6 px-6 gap-3">
+  <button mat-stroked-button (click)="onCancel()" class="px-6 rounded-xl border-slate-200 dark:border-slate-700">
+    Cancelar
+  </button>
+  <button mat-flat-button 
+          [disabled]="diagnosisForm.invalid || store.loading()"
+          (click)="onSubmit()"
+          class="px-8 py-2 bg-linear-to-r from-emerald-600 to-teal-600 text-white rounded-xl shadow-lg font-semibold min-w-[140px]">
+    <span *ngIf="!store.loading()">{{ isEditMode ? 'Guardar Cambios' : 'Crear Diagnóstico' }}</span>
+    <mat-spinner diameter="20" *ngIf="store.loading()"></mat-spinner>
+  </button>
+</mat-dialog-actions>

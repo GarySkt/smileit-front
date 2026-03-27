@@ -1,0 +1,66 @@
+/* eslint-disable */
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpResponse } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { filter, map } from 'rxjs/operators';
+import { ApiConfiguration } from '../api-configuration';
+import { RequestBuilder } from '../request-builder';
+import { Payment } from '../models/payment';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class PagosService {
+  constructor(
+    private http: HttpClient,
+    private config: ApiConfiguration
+  ) {}
+
+  private get rootUrl(): string {
+    return this.config.rootUrl;
+  }
+
+  listPayments(): Observable<Payment[]> {
+    const rb = new RequestBuilder(this.rootUrl, '/payments', 'get');
+    return this.http.request(
+        rb.build({ responseType: 'json', accept: 'application/json' })
+    ).pipe(
+        filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+        map((r: HttpResponse<any>) => r.body.data as Payment[])
+    );
+  }
+
+  createPayment(payment: Payment): Observable<Payment> {
+    const rb = new RequestBuilder(this.rootUrl, '/payments', 'post');
+    rb.body(payment, 'application/json');
+    return this.http.request(
+        rb.build({ responseType: 'json', accept: 'application/json' })
+    ).pipe(
+        filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+        map((r: HttpResponse<any>) => r.body.data as Payment)
+    );
+  }
+
+  updatePayment(id: string, payment: Partial<Payment>): Observable<Payment> {
+    const rb = new RequestBuilder(this.rootUrl, '/payments/{id}', 'put');
+    rb.path('id', id, {});
+    rb.body(payment, 'application/json');
+    return this.http.request(
+        rb.build({ responseType: 'json', accept: 'application/json' })
+    ).pipe(
+        filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+        map((r: HttpResponse<any>) => r.body.data as Payment)
+    );
+  }
+
+  deletePayment(id: string): Observable<void> {
+    const rb = new RequestBuilder(this.rootUrl, '/payments/{id}', 'delete');
+    rb.path('id', id, {});
+    return this.http.request(
+        rb.build({ responseType: 'text', accept: '*/*' })
+    ).pipe(
+        filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+        map((r: HttpResponse<any>) => undefined)
+    );
+  }
+}

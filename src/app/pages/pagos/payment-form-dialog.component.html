@@ -1,0 +1,81 @@
+<h2 mat-dialog-title class="bg-linear-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent font-bold text-2xl">
+  {{ isEditMode ? 'Editar Pago' : 'Registrar Nuevo Pago' }}
+</h2>
+
+<mat-dialog-content class="pt-4">
+  <form [formGroup]="paymentForm" class="space-y-6">
+    <!-- Patient Selection -->
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Paciente</mat-label>
+      <input type="text" placeholder="Seleccionar paciente..." matInput formControlName="patient_id" [matAutocomplete]="auto">
+      <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayPatient">
+        <mat-option *ngFor="let patient of patientStore.patients()" [value]="patient">
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-800">{{ patient.name }} {{ patient.last_name }}</span>
+            <span class="text-xs text-slate-400">DNI: {{ patient.dni }}</span>
+          </div>
+        </mat-option>
+      </mat-autocomplete>
+      <mat-error *ngIf="paymentForm.get('patient_id')?.hasError('required')">Debe seleccionar un paciente</mat-error>
+    </mat-form-field>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Amount -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Monto a Pagar</mat-label>
+        <span matPrefix class="pr-1 text-slate-400">$</span>
+        <input type="number" matInput formControlName="paid_amount" placeholder="0.00">
+        <mat-error *ngIf="paymentForm.get('paid_amount')?.hasError('required')">El monto es obligatorio</mat-error>
+      </mat-form-field>
+
+      <!-- Date -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Fecha de Pago</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="payment_date">
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="paymentForm.get('payment_date')?.hasError('required')">La fecha es obligatoria</mat-error>
+      </mat-form-field>
+
+      <!-- Payment Method -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Método de Pago</mat-label>
+        <mat-select formControlName="payment_method">
+          <mat-option *ngFor="let method of paymentMethods" [value]="method.value">
+            {{ method.label }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="paymentForm.get('payment_method')?.hasError('required')">Seleccione un método</mat-error>
+      </mat-form-field>
+
+      <!-- Optional Total/Balance Info -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Total del Tratamiento (Opcional)</mat-label>
+        <span matPrefix class="pr-1 text-slate-400">$</span>
+        <input type="number" matInput formControlName="total" placeholder="0.00">
+      </mat-form-field>
+    </div>
+
+    <!-- Error message from store -->
+    <div *ngIf="store.error()" class="p-4 bg-red-50 dark:bg-red-900/20 text-red-600 rounded-2xl text-sm border border-red-100 dark:border-red-900/30">
+      <div class="flex items-center gap-2 font-bold mb-1">
+        <i-tabler name="ban" class="w-4 h-4"></i-tabler>
+        <span>Error en la transacción</span>
+      </div>
+      {{ store.error() }}
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="pb-6 px-6 gap-3">
+  <button mat-stroked-button (click)='onCancel()' class="px-6 rounded-xl border-slate-200 dark:border-slate-700 font-medium">
+    Cancelar
+  </button>
+  <button mat-flat-button 
+          [disabled]="paymentForm.invalid || store.loading()"
+          (click)="onSubmit()"
+          class="px-8 py-2 bg-linear-to-r from-blue-600 to-indigo-600 text-white rounded-xl shadow-lg font-semibold min-w-[140px]">
+    <span *ngIf="!store.loading()">{{ isEditMode ? 'Guardar Cambios' : 'Confirmar Pago' }}</span>
+    <mat-spinner diameter="20" *ngIf="store.loading()"></mat-spinner>
+  </button>
+</mat-dialog-actions>

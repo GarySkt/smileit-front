@@ -74,4 +74,38 @@ export class CitasService {
         map((r: HttpResponse<any>) => r.body.data as AppointmentReason[])
     );
   }
+
+  createReason(reason: AppointmentReason): Observable<AppointmentReason> {
+    const rb = new RequestBuilder(this.rootUrl, '/appointment-reasons', 'post');
+    rb.body(reason, 'application/json');
+    return this.http.request(
+        rb.build({ responseType: 'json', accept: 'application/json' })
+    ).pipe(
+        filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+        map((r: HttpResponse<any>) => r.body.data as AppointmentReason)
+    );
+  }
+
+  updateReason(id: string, reason: Partial<AppointmentReason>): Observable<AppointmentReason> {
+    const rb = new RequestBuilder(this.rootUrl, '/appointment-reasons/{id}', 'put');
+    rb.path('id', id, {});
+    rb.body(reason, 'application/json');
+    return this.http.request(
+        rb.build({ responseType: 'json', accept: 'application/json' })
+    ).pipe(
+        filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+        map((r: HttpResponse<any>) => r.body.data as AppointmentReason)
+    );
+  }
+
+  deleteReason(id: string): Observable<void> {
+    const rb = new RequestBuilder(this.rootUrl, '/appointment-reasons/{id}', 'delete');
+    rb.path('id', id, {});
+    return this.http.request(
+        rb.build({ responseType: 'text', accept: '*/*' })
+    ).pipe(
+        filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+        map((r: HttpResponse<any>) => undefined)
+    );
+  }
 }

@@ -1,0 +1,94 @@
+<div class="p-6 space-y-6 animate-in fade-in duration-500">
+  <!-- Header Section -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-8 rounded-3xl shadow-2xl relative overflow-hidden text-white">
+    <div class="relative z-10">
+      <h1 class="text-3xl font-bold tracking-tight">
+        <span class="bg-linear-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent italic">Catálogo de Condiciones</span>
+      </h1>
+      <p class="text-slate-400 mt-2 max-w-md font-medium">Define los estados posibles de las piezas dentales para el odontograma.</p>
+    </div>
+    
+    <div class="flex items-center gap-4 relative z-10">
+      <button (click)="onAdd()" 
+              class="flex items-center gap-2 px-6 py-3 bg-linear-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 text-white rounded-2xl shadow-xl shadow-cyan-500/20 transition-all duration-300 transform hover:scale-[1.02] font-semibold group">
+        <i-tabler name="plus" class="w-5 h-5 group-hover:rotate-90 transition-transform duration-300"></i-tabler>
+        Nueva Condición
+      </button>
+    </div>
+
+    <!-- Decorative Elements -->
+    <div class="absolute -top-12 -right-12 w-64 h-64 bg-cyan-600/10 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-8 -left-8 w-48 h-48 bg-blue-600/10 rounded-full blur-2xl"></div>
+  </div>
+
+  <!-- Table Section -->
+  <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden relative min-h-[400px]">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50/50 dark:bg-slate-900/50 text-slate-500 dark:text-slate-400 text-xs font-bold uppercase tracking-wider">
+            <th class="px-6 py-5 border-b border-slate-100 dark:border-slate-700 w-1/4">ID</th>
+            <th class="px-6 py-5 border-b border-slate-100 dark:border-slate-700">Nombre de la Condición</th>
+            <th class="px-6 py-5 border-b border-slate-100 dark:border-slate-700 text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+          <tr *ngFor="let condition of store.conditions()" 
+              class="group hover:bg-slate-50/80 dark:hover:bg-slate-900/40 transition-all duration-200">
+            <td class="px-6 py-5">
+              <span class="font-mono text-[10px] text-slate-400 font-medium">#{{ condition.id?.substring(0, 8) }}</span>
+            </td>
+            <td class="px-6 py-5">
+              <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-cyan-50 dark:bg-cyan-900/30 flex items-center justify-center text-cyan-600 dark:text-cyan-400 font-bold text-xs">
+                  {{ condition.name?.charAt(0) }}
+                </div>
+                <span class="font-bold text-slate-800 dark:text-slate-200">{{ condition.name }}</span>
+              </div>
+            </td>
+            <td class="px-6 py-5 text-right">
+              <div class="flex items-center justify-end gap-1 translate-x-2 group-hover:translate-x-0 transition-transform duration-300">
+                <button (click)="onEdit(condition)" 
+                        class="p-2.5 hover:bg-cyan-50 dark:hover:bg-cyan-900/30 text-cyan-600 dark:text-cyan-400 rounded-xl transition-all duration-200"
+                        matTooltip="Editar">
+                  <i-tabler name="edit" class="w-5 h-5"></i-tabler>
+                </button>
+                <button (click)="onDelete(condition)" 
+                        class="p-2.5 hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 dark:text-red-400 rounded-xl transition-all duration-200"
+                        matTooltip="Eliminar">
+                  <i-tabler name="trash" class="w-5 h-5"></i-tabler>
+                </button>
+              </div>
+            </td>
+          </tr>
+          
+          <!-- Empty State -->
+          <tr *ngIf="store.conditions().length === 0 && !store.loading()">
+            <td colspan="3" class="px-6 py-24 text-center">
+              <div class="flex flex-col items-center gap-4 animate-in fade-in zoom-in duration-700">
+                <div class="w-20 h-20 bg-slate-50 dark:bg-slate-900/50 rounded-full flex items-center justify-center text-slate-200 dark:text-slate-800">
+                  <i-tabler name="dental" class="w-10 h-10"></i-tabler>
+                </div>
+                <div>
+                  <h3 class="text-xl font-bold text-slate-800 dark:text-slate-200">No hay condiciones registradas</h3>
+                  <p class="text-sm text-slate-500 max-w-xs mx-auto mt-1">Define los estados dentales para poder usarlos en las historias clínicas.</p>
+                </div>
+                <button (click)="onAdd()" class="mt-2 px-6 py-2 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 rounded-xl font-bold transition-colors">
+                  Añadir la primera condición
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div *ngIf="store.loading()" class="absolute inset-0 bg-white/60 dark:bg-slate-800/60 flex items-center justify-center z-20 backdrop-blur-[1px]">
+      <div class="flex flex-col items-center gap-3">
+        <mat-spinner diameter="40" color="primary"></mat-spinner>
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-[0.2em] animate-pulse">Sincronizando catálogo...</div>
+      </div>
+    </div>
+  </div>
+</div>

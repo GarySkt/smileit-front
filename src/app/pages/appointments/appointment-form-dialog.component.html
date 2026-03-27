@@ -1,0 +1,80 @@
+<h2 mat-dialog-title class="bg-linear-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent font-bold text-2xl">
+  {{ isEditMode ? 'Editar Cita' : 'Programar Nueva Cita' }}
+</h2>
+
+<mat-dialog-content class="pt-4">
+  <form [formGroup]="appointmentForm" class="space-y-4">
+    <div class="form-grid">
+      <!-- Patient Selection -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Paciente</mat-label>
+        <mat-select formControlName="patient_id">
+          <mat-option *ngFor="let p of patientStore.patients()" [value]="p.id">
+            {{ p.name }} {{ p.last_name }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="appointmentForm.get('patient_id')?.hasError('required')">El paciente es obligatorio</mat-error>
+      </mat-form-field>
+
+      <!-- Reason Selection -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Motivo</mat-label>
+        <mat-select formControlName="reason_id">
+          <mat-option *ngFor="let r of store.reasons()" [value]="r.id">
+            {{ r.name }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="appointmentForm.get('reason_id')?.hasError('required')">El motivo es obligatorio</mat-error>
+      </mat-form-field>
+
+      <!-- Date -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Fecha</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="next_date">
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+
+      <!-- Time -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Hora</mat-label>
+        <input matInput type="time" formControlName="time">
+      </mat-form-field>
+
+      <!-- Status -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Estado</mat-label>
+        <mat-select formControlName="status">
+          <mat-option value="pending">Pendiente</mat-option>
+          <mat-option value="confirmed">Confirmada</mat-option>
+          <mat-option value="completed">Completada</mat-option>
+          <mat-option value="cancelled">Cancelada</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <!-- Observations -->
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Observaciones</mat-label>
+      <textarea matInput formControlName="observations" rows="3" placeholder="Notas adicionales..."></textarea>
+    </mat-form-field>
+
+    <!-- Error message from store -->
+    <div *ngIf="store.error()" class="p-3 bg-red-50 dark:bg-red-900/20 text-red-600 rounded-lg text-sm mb-4 border border-red-100 dark:border-red-900/30">
+      {{ store.error() }}
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="pb-6 px-6 gap-3">
+  <button mat-stroked-button (click)="onCancel()" class="px-6 rounded-xl border-slate-200 dark:border-slate-700">
+    Cancelar
+  </button>
+  <button mat-flat-button 
+          [disabled]="appointmentForm.invalid || store.loading()"
+          (click)="onSubmit()"
+          class="px-8 py-2 bg-linear-to-r from-indigo-600 to-violet-600 text-white rounded-xl shadow-lg font-semibold min-w-[140px]">
+    <span *ngIf="!store.loading()">{{ isEditMode ? 'Actualizar Cita' : 'Programar Cita' }}</span>
+    <mat-spinner diameter="20" *ngIf="store.loading()"></mat-spinner>
+  </button>
+</mat-dialog-actions>
