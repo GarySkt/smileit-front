@@ -1,0 +1,570 @@
+<mat-sidenav-container>
+  <mat-sidenav-content class="landingpage-wrapper stylish-lp">
+    <!-- Header -->
+    <mat-toolbar class="topbar topbar-xl m-auto fixed! top-2.5! bg-transparent!">
+      <div
+        class="container full-width rounded-(--mat-sys-corner-medium) bg-(--mat-card-elevated-container-color) shadow-(--mat-sys-level1)">
+        <div class="branding p-0! h-auto">
+          <app-branding></app-branding>
+        </div>
+        <span class="flex-1"></span>
+
+        <div class="hidden lg:flex gap-1">
+
+          <button mat-button class="text-base! font-medium" [matMenuTriggerFor]="appsmenu" aria-label="Notifications">
+            <div class="flex items-center gap-1">
+              Demos
+              <i-tabler name="chevron-down" class="size-4!"></i-tabler>
+            </div>
+          </button>
+
+          <mat-menu #appsmenu="matMenu" class="apps-dd cardWithShadow">
+            <div class="flex flex-auto flex-col self-stretch gap-7.5 p-6">
+              <div class="flex flex-auto flex-col self-stretch gap-4">
+                <div class="flex flex-auto flex-col self-stretch gap-1">
+                  <h5 class="text-lg">Different Demos</h5>
+                  <p class="m-0 text-muted text-sm">Included with the Package</p>
+                </div>
+                <div class="grid lg:grid-cols-5 grid-cols-1 gap-5">
+                  @for(demo of demos; track demo.url) {
+                  <div class="relative">
+                    <div class="img-overlay rounded-lg">
+                      <img [src]="demo.imgSrc" alt="demos" class="rounded-lg w-full" />
+                      <div class="overlay-content">
+                        <a href="{{ demo.url }}" target="_blank" mat-flat-button color="primary">
+                          Live preview
+                        </a>
+                      </div>
+                    </div>
+                    <span class="text-sm block text-center font-medium mt-2">{{
+                      demo.name
+                      }}</span>
+                  </div>
+                  }
+                </div>
+              </div>
+
+              <div class="flex flex-auto flex-col self-stretch 4">
+                <div class="flex flex-auto flex-col self-stretch gap-1">
+                  <h5 class="text-lg">Different Apps</h5>
+                </div>
+                <div class="grid lg:grid-cols-5 grid-cols-1 gap-1">
+                  @for(demo of appsdemos; track demo.url) {
+                  <div class="relative">
+                    <div class="img-overlay rounded-lg">
+                      <img [src]="demo.imgSrc" alt="demos" class="rounded-lg w-full" />
+                      <div class="overlay-content">
+                        <a href="{{ demo.url }}" target="_blank" mat-flat-button color="primary">
+                          Live preview
+                        </a>
+                      </div>
+                    </div>
+                    <span class="text-sm block text-center font-medium mt-2">{{
+                      demo.name
+                      }}</span>
+                  </div>
+                  }
+                </div>
+              </div>
+            </div>
+          </mat-menu>
+
+          <button mat-button class="text-base! font-medium">
+            Components
+          </button>
+
+          <a mat-button class="text-base! font-medium"
+            href="https://wrappixel.github.io/premium-documentation-wp/angular/nicedash/index.html"
+            target="_blank">Docs</a>
+          <a mat-button class="text-base! font-medium" href="https://support.wrappixel.com/">Support</a>
+          <a class="gradient-btn flex flex-row items-center self-stretch gap-2 px-4 py-1 text-base! border-2! border-transparent! rounded-[12px]! text-black! font-medium! [background:linear-gradient(#fff,#fff)_padding-box,radial-gradient(100%_707.08%_at_0%_0%,#15cebd,#548afe_33.82%,#e02fd6_72.12%,#fdb54e)_border-box] hover:[background:linear-gradient(#ffffffe6,#ffffffe6)_padding-box,radial-gradient(100%_707.08%_at_0%_0%,#15cebd,#548afe_33.82%,#e02fd6_72.12%,#fdb54e)_border-box]!"
+            [routerLink]="['/authentication/login']" target="_blank">
+            <i class="iconify text-xl" data-icon="solar:user-circle-linear"></i>
+            Login
+          </a>
+        </div>
+
+        <!-- Mobile Menu -->
+        <button mat-icon-button (click)="filterNavRight.toggle()" class="flex! lg:hidden!">
+          <i-tabler name="menu-2" class="size-5! flex"></i-tabler>
+        </button>
+      </div>
+    </mat-toolbar>
+    <!-- End Header -->
+
+    <div class="banner-section pt-24">
+      <div class="container">
+        <div
+          class="justify-center py-12 bg-[url('/assets/images/landingpage/background/banner-grid.svg')] bg-no-repeat bg-cover bg-top overflow-hidden">
+          <div class="max-w-3xl mx-auto">
+            <div class="flex flex-auto flex-col self-stretch gap-6 items-center">
+              <div class="border border-border rounded-full flex items-center gap-2 flex-wrap px-3 py-2">
+                <div class="flex flex-row items-center self-stretch justify-center flex-wrap gap-2">
+                  <div class="flex items-center justify-center">
+                    <img src="assets/images/profile/user-2.webp" width="26" height="26" alt="social"
+                      class="rounded-full -ml-2 cursor-pointer first:ml-0" />
+                    <img src="assets/images/profile/user-3.webp" width="26" height="26" alt="social"
+                      class="rounded-full -ml-2 cursor-pointer" />
+                    <img src="assets/images/profile/user-4.webp" width="26" height="26" alt="social"
+                      class="rounded-full -ml-2 cursor-pointer" />
+                    <img src="assets/images/profile/user-5.webp" width="26" height="26" alt="social"
+                      class="rounded-full -ml-2 cursor-pointer" />
+                  </div>
+                  <span class="text-sm text-muted"><span class="font-semibold text-dark">52,589+</span> developers &
+                    agencies
+                    using our templates</span>
+                </div>
+              </div>
+              <h1 class="font-bold sm:text-[44px] text-3xl sm:leading-[55px] text-center">
+                Most powerful &
+                <span class="text-primary">Developer friendly </span> Angular dashboard
+              </h1>
+              <p class="m-0 text-sm text-muted text-center">NiceDash offers sleek light and dark skins, feature-rich
+                dashboards,
+                built-in applications, and ready-to-use pages.</p>
+              <div class="flex flex-row items-center self-stretch justify-center gap-2.5 flex-wrap">
+                <a mat-flat-button color="primary" (click)="gotoDemos()">
+                  <div class="flex flex-row items-center self-stretch gap-2 text-secondary">
+                    <i class="iconify text-xl" data-icon="solar:play-linear"></i>
+                    Live Preview
+                  </div>
+                </a>
+                <a mat-stroked-button color="primary" [routerLink]="['/authentication/login']">Login</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sliding-wrapper relative overflow-hidden">
+        <div class="slide-background flex items-center self-stretch flex-row w-full gap-4">
+          <div class="slide">
+            <img src="assets/images/landingpage/background/banner-part-1.svg" alt="slide">
+          </div>
+          <div class="slide">
+            <img src="assets/images/landingpage/background/banner-part-2.svg" alt="slide">
+          </div>
+          <div class="slide">
+            <img src="assets/images/landingpage/background/banner-part-3.svg" alt="slide">
+          </div>
+          <div class="slide">
+            <img src="assets/images/landingpage/background/banner-part-1.svg" alt="slide">
+          </div>
+          <div class="slide">
+            <img src="assets/images/landingpage/background/banner-part-2.svg" alt="slide">
+          </div>
+          <div class="slide">
+            <img src="assets/images/landingpage/background/banner-part-3.svg" alt="slide">
+          </div>
+          <div class="slide">
+            <img src="assets/images/landingpage/background/banner-part-1.svg" alt="slide">
+          </div>
+          <div class="slide">
+            <img src="assets/images/landingpage/background/banner-part-2.svg" alt="slide">
+          </div>
+          <div class="slide">
+            <img src="assets/images/landingpage/background/banner-part-3.svg" alt="slide">
+          </div>
+          <div class="slide">
+            <img src="assets/images/landingpage/background/banner-part-1.svg" alt="slide">
+          </div>
+          <div class="slide">
+            <img src="assets/images/landingpage/background/banner-part-2.svg" alt="slide">
+          </div>
+          <div class="slide">
+            <img src="assets/images/landingpage/background/banner-part-3.svg" alt="slide">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="md:py-20 py-6" id="demos">
+      <div class="container">
+        <div class="max-w-4xl px-3 text-center mx-auto">
+          <div class="flex flex-auto flex-col self-stretch gap-4">
+            <div class="flex flex-row items-center self-stretch justify-center flex-wrap gap-2">
+              <div class="flex items-center justify-center">
+                <img src="assets/images/profile/user-2.webp" width="30" alt="social"
+                  class="rounded-full -ml-2 cursor-pointer first:ml-0" />
+                <img src="assets/images/profile/user-3.webp" width="30" alt="social"
+                  class="rounded-full -ml-2 cursor-pointer" />
+                <img src="assets/images/profile/user-4.webp" width="30" alt="social"
+                  class="rounded-full -ml-2 cursor-pointer" />
+              </div>
+              <span class="text-base font-medium"><span class="font-semibold">52,589+</span> developers & agencies
+                using our templates</span>
+            </div>
+            <h2 class="sm:text-4xl text-2xl sm:leading-[45px]!">
+              Production Ready & Developer Friendly Material Angular Admin
+              Template
+            </h2>
+          </div>
+        </div>
+        <div class="text-center my-7.5">
+          <span class="bg-primary p-2 rounded-full text-white font-semibold px-2.5">
+            Demos
+          </span>
+        </div>
+        <!-- demos and apps -->
+        <div class="grid grid-cols-12 gap-6 justify-center">
+          @for(demo of demos; track demo.url) {
+          <div class="lg:col-span-4 md:col-span-6 col-span-12">
+            <div>
+              <div class="img-overlay rounded-2xl">
+                <img [src]="demo.imgSrc" alt="demos" class="rounded w-full" />
+                <div class="overlay-content">
+                  <a href="{{ demo.url }}" target="_blank" mat-flat-button color="primary">
+                    Live preview
+                  </a>
+                </div>
+              </div>
+              <span class="text-sm block text-center font-medium mt-2">{{
+                demo.name
+                }}</span>
+            </div>
+          </div>
+          }
+        </div>
+        <div class="text-center my-7.5">
+          <span class="bg-primary p-2 rounded-full text-white font-semibold px-2.5">
+            Apps
+          </span>
+        </div>
+        <!-- apss -->
+        <div class="grid grid-cols-12 gap-6 justify-center">
+          @for(app of appdemos; track app.url) {
+          <div class="lg:col-span-3 md:col-span-6 col-span-12">
+            <div>
+              <div class="img-overlay rounded-2xl">
+                <img [src]="app.imgSrc" alt="apps" class="rounded w-full" />
+                <div class="overlay-content">
+                  <a href="{{ app.url }}" target="_blank" mat-flat-button color="primary">
+                    Live preview
+                  </a>
+                </div>
+              </div>
+              <span class="text-sm block text-center font-medium mt-2">{{
+                app.name
+                }}</span>
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-light-primary md:py-20 py-6">
+      <div class="flex flex-auto flex-col self-stretch gap-12">
+        <div class="container">
+          <div class="w-full sm:w-11/12 lg:w-8/12 mx-auto">
+            <h2 class="sm:text-4xl text-2xl sm:leading-[45px]! text-center">
+              Increase speed of your development and launch quickly with NiceDash
+            </h2>
+          </div>
+        </div>
+        <div class="flex flex-auto flex-col self-stretch gap-6">
+          <div class="sliding-wrapper relative overflow-hidden">
+            <div class="slide-background flex flex-row items-center self-stretch w-full gap-4">
+              <div class="slide relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-main.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-dark.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-horizontal.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-minisidebar.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-rtl.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-main.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-dark.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-horizontal.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-minisidebar.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-rtl.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-main.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-dark.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-horizontal.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-minisidebar.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-rtl.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+            </div>
+          </div>
+          <div class="sliding-wrapper relative overflow-hidden">
+            <div class="slide-background flex flex-row items-center self-stretch w-full gap-6">
+              <div class="slide-right relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-main.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide-right relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-dark.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide-right relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-horizontal.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide-right relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-minisidebar.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide-right relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-rtl.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide-right relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-main.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide-right relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-dark.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide-right relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-horizontal.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide-right relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-minisidebar.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide-right relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-rtl.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide-right relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-main.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide-right relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-dark.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide-right relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-horizontal.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide-right relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-minisidebar.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+              <div class="slide-right relative rounded-2xl overflow-hidden grow-0 shrink-0">
+                <img src="assets/images/landingpage/demos/demo-rtl.webp" alt="slide" width="450"
+                  class="object-fit-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="md:py-20 py-6 pb-0!">
+      <div class="container flex flex-auto flex-col self-stretch gap-10">
+        <div class="w-full sm:w-11/12 lg:w-8/12 mx-auto">
+          <h2 class="sm:text-4xl text-2xl sm:leading-[45px]! text-center">
+            Don’t just take our words for it, See what developers like you are
+            saying
+          </h2>
+        </div>
+
+        <owl-carousel-o [options]="customOptions">
+          @for (slide of slides; track slide) {
+          <ng-template carouselSlide>
+            <mat-card class="relative overflow-hidden">
+              <div class="flex flex-auto flex-col self-stretch gap-6 p-6">
+                <div class="flex flex-row items-center self-stretch justify-between">
+                  <div class="flex flex-row items-center self-stretch gap-4">
+                    <img [src]="slide.img" [alt]="slide.title" class="w-auto! rounded-full" width="40" height="40">
+                    <div class="flex flex-auto flex-col self-stretch gap-0.5">
+                      <h3 class="text-base">{{ slide.title }}</h3>
+                      <p class="m-0 text-sm">{{ slide.subtitle }}</p>
+                    </div>
+                  </div>
+                  <ul class="list-unstyled flex flex-row items-center self-stretch m-0 gap-1">
+                    <li><a class="flex flex-row items-center self-stretch text-xl text-warning"
+                        href="javascript:void(0)"><i class="iconify text-xl text-warning"
+                          data-icon="solar:star-bold"></i></a></li>
+                    <li><a class="flex flex-row items-center self-stretch text-xl text-warning"
+                        href="javascript:void(0)"><i class="iconify text-xl text-warning"
+                          data-icon="solar:star-bold"></i></a></li>
+                    <li><a class="flex flex-row items-center self-stretch text-xl text-warning"
+                        href="javascript:void(0)"><i class="iconify text-xl text-warning"
+                          data-icon="solar:star-bold"></i></a></li>
+                    <li><a class="flex flex-row items-center self-stretch text-xl text-warning"
+                        href="javascript:void(0)"><i class="iconify text-xl text-warning"
+                          data-icon="solar:star-bold"></i></a></li>
+                    <li><a class="flex flex-row items-center self-stretch text-xl text-warning"
+                        href="javascript:void(0)"><i class="iconify text-xl text-warning"
+                          data-icon="solar:star-bold"></i></a></li>
+                  </ul>
+                </div>
+                <p class="m-0 text-sm">{{ slide.text }}</p>
+              </div>
+            </mat-card>
+          </ng-template>
+          }
+        </owl-carousel-o>
+      </div>
+    </div>
+
+    <div class="md:py-20 py-6">
+      <div class="container flex flex-auto flex-col self-stretch gap-12">
+        <div class="flex justify-center flex-wrap">
+          <div class="w-full sm:w-8/12 lg:w-6/12"><span
+              class="text-primary uppercase block text-center font-medium">ALMOST COVERED EVERYTHING</span>
+            <h2 class="text-3xl font-bold text-center mt-4"> Other Amazing Features Flexibility Provided </h2>
+          </div>
+        </div>
+        <!-- features -->
+        <div class="grid grid-cols-12 gap-6">
+          @for(feature of features; track feature.title) {
+          <div class="lg:col-span-3 md:col-span-4 col-span-12 text-center">
+            <i class="iconify size-10! text-primary mt-4 mx-auto" [attr.data-icon]="feature.icon"></i>
+            <h6 class="m-0 text-lg font-semibold mb-2 mt-6">{{ feature.title }}</h6>
+            <span class="text-sm mb-6 block">{{
+              feature.subtext
+              }}</span>
+          </div>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="customizable-dashboard">
+      <div class="container">
+        <div class="bg-primary rounded-2xl p-6">
+          <div class="flex items-center justify-between flex-wrap gap-6">
+            <h3 class="sm:text-3xl text-2xl sm:leading-[36px]! text-white max-w-xl">
+              Haven't found an answer to your question?
+            </h3>
+            <a matButton="filled" class="bg-secondary text-base w-fit" href="https://support.wrappixel.com/"
+              target="_blank">Submit Ticket</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- footer -->
+    <footer class="py-7.5">
+      <div class="container">
+        <div class="flex flex-col gap-4 w-full sm:w-5/12 lg:w-3/12 text-center mx-auto">
+          <img src="assets/images/logos/favicon.ico" class="mx-auto" alt="logo" />
+          <div class="text-sm">
+            All rights reserved by Wrappixel. Designed & Developed by
+            <a href="https://www.wrappixel.com/" target="_blank" class="text-primary">Wrappixel</a>.
+          </div>
+        </div>
+      </div>
+    </footer>
+  </mat-sidenav-content>
+
+  <!-- Mobile Sidebar -->
+  <mat-sidenav #filterNavRight mode="over" position="end" class="filter-sidebar">
+    <div>
+      <div class="px-5 py-2.5">
+        <app-branding></app-branding>
+      </div>
+      <mat-accordion>
+        <mat-expansion-panel class="shadow-none!">
+          <mat-expansion-panel-header>
+            <mat-panel-title class="text-base font-medium">Demos</mat-panel-title>
+          </mat-expansion-panel-header>
+          <div>
+            <h5 class="text-lg font-semibold">Different Demos</h5>
+            <span>Included with the package</span>
+            <div class="grid grid-cols-12 mt-6">
+              @for(demo of demos; track demo.url) {
+              <div class="col-span-12">
+                <div>
+                  <div class="img-overlay rounded">
+                    <img [src]="demo.imgSrc" alt="demos" class="rounded w-full" />
+                    <div class="overlay-content">
+                      <a href="{{ demo.url }}" mat-flat-button color="primary">
+                        Live preview
+                      </a>
+                    </div>
+                  </div>
+                  <span class="text-sm block text-center mt-2">{{
+                    demo.name
+                    }}</span>
+                </div>
+              </div>
+              }
+            </div>
+            <!-- apps -->
+            <h5 class="text-lg font-semibold mt-6">Different Apps</h5>
+            <div class="grid grid-cols-12 mt-6">
+              @for(app of appdemos; track app.url) {
+              <div class="col-span-12">
+                <div>
+                  <div class="img-overlay rounded">
+                    <img [src]="app.imgSrc" alt="apps" class="rounded w-full" />
+                    <div class="overlay-content">
+                      <a href="{{ app.url }}" mat-flat-button color="primary">
+                        Live preview
+                      </a>
+                    </div>
+                  </div>
+                  <span class="text-sm block text-center mt-2">{{
+                    app.name
+                    }}</span>
+                </div>
+              </div>
+              }
+            </div>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+
+      <div class="px-4">
+        <a href="javascript:void(0)" class="flex items-center py-4">
+          <span class="text-base font-medium mx-2">Components</span>
+        </a>
+        <a href="https://wrappixel.github.io/premium-documentation-wp/angular/nicedash/index.html" target="_blank"
+          class="flex items-center py-4">
+          <span class="text-base font-medium mx-2">Docs</span>
+        </a>
+        <a [routerLink]="['https://support.wrappixel.com/']" class="flex items-center py-4">
+          <span class="text-base font-medium mx-2">Support</span>
+        </a>
+        <a mat-flat-button color="primary" class="w-full my-2.5" [routerLink]="['/authentication/login']">Login</a>
+      </div>
+    </div>
+  </mat-sidenav>
+</mat-sidenav-container>

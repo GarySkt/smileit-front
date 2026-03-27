@@ -1,0 +1,29 @@
+<mat-card class="cardWithShadow mb-0!">
+  <mat-card-content>
+    <div class="flex flex-auto flex-col self-stretch items-start">
+      <mat-card-title class="text-lg">User Activity</mat-card-title>
+      <apx-chart class="w-full" [series]="useractivityChart.series" [chart]="useractivityChart.chart"
+        [colors]="useractivityChart.colors" [dataLabels]="useractivityChart.dataLabels"
+        [legend]="useractivityChart.legend" [tooltip]="useractivityChart.tooltip"
+        [plotOptions]="useractivityChart.plotOptions" [grid]="useractivityChart.grid" [xaxis]="useractivityChart.xaxis"
+        [yaxis]="useractivityChart.yaxis" [labels]="useractivityChart.labels" [stroke]="useractivityChart.stroke">
+      </apx-chart>
+      <div class="grid grid-cols-12 gap-6">
+        <div class="col-span-6">
+          <div class="flex flex-row items-center self-stretch justify-center gap-2">
+            <span class="shrink-0 block bg-secondary size-2! rounded-full"></span>
+            <p class="text-sm text-muted m-0">Viewed</p>
+          </div>
+          <h6 class="text-base text-center">678,900</h6>
+        </div>
+        <div class="col-span-6">
+          <div class="flex flex-row items-center self-stretch justify-center gap-2">
+            <span class="shrink-0 block bg-primary size-2! rounded-full"></span>
+            <p class="text-sm text-muted m-0">Checkout</p>
+          </div>
+          <h6 class="text-base text-center">312,420</h6>
+        </div>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

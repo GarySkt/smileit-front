@@ -1,0 +1,75 @@
+<mat-card class="cardWithShadow mb-0!">
+  <mat-card-content class="p-b-8">
+    <mat-card-title>Top Projects</mat-card-title>
+    <div class="relative overflow-auto">
+      <table mat-table [dataSource]="dataSource" class="min-w-full top-performing-products-table">
+        <!-- Profile Column -->
+        <ng-container matColumnDef="Project">
+          <th mat-header-cell *matHeaderCellDef class="pl-0! text-muted">
+            Project
+          </th>
+          <td *matCellDef="let element" class="whitespace-nowrap">
+            <h6 class="text-sm">
+              {{ element.project }}
+            </h6>
+          </td>
+        </ng-container>
+
+        <!-- Hour Rate Column -->
+        <ng-container matColumnDef="Assigned">
+          <th mat-header-cell *matHeaderCellDef class="text-muted">
+            Assigned
+          </th>
+          <td class="pl-0 whitespace-nowrap" *matCellDef="let element">
+            <div class="flex flex-row items-center self-stretch gap-2">
+              <img class="size-8! rounded-full" [src]="element.imagePath" alt="users" />
+              <div>
+                <h6 class="text-sm">
+                  {{ element.title }}
+                </h6>
+                <span class="text-sm text-muted">
+                  {{ element.subtitle }}
+                </span>
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Symbol Column -->
+        <ng-container matColumnDef="Timeline">
+          <th mat-header-cell *matHeaderCellDef class="text-muted">
+            Timeline
+          </th>
+          <td class="whitespace-nowrap" *matCellDef="let element">
+            <p class="text-sm m-0">{{ element.timeline }}</p>
+          </td>
+        </ng-container>
+
+        <!-- Symbol Column -->
+        <ng-container matColumnDef="Budget">
+          <th mat-header-cell *matHeaderCellDef class="text-muted">
+            Budget
+          </th>
+          <td class="whitespace-nowrap" *matCellDef="let element">
+            <p class="text-sm m-0">{{ element.budget }}</p>
+          </td>
+        </ng-container>
+
+        <!-- Weight Column -->
+        <ng-container matColumnDef="Status">
+          <th mat-header-cell *matHeaderCellDef class="text-muted text-right! pr-0!">
+            Status
+          </th>
+          <td *matCellDef="let element" class="text-right whitespace-nowrap">
+            <span class="{{ element.bgcolor }} text-xs font-medium px-2.5 py-1 rounded-full">
+              {{ element.category | titlecase }}
+            </span>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>

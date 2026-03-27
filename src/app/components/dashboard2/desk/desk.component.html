@@ -1,0 +1,13 @@
+<mat-card class="laptop-desk relative overflow-hidden mb-0!">
+  <owl-carousel-o [options]="customOptions">
+    @for (slide of slides; track slide) {
+    <ng-template carouselSlide>
+      <img [src]="slide.img" [alt]="slide.title" height="340" class="object-cover">
+      <div class="laptop-desk-text absolute z-2 bottom-0 flex flex-auto flex-col self-stretch align-self-end gap-3 p-6">
+        <h3 class="text-white">{{ slide.title }}</h3>
+        <a class="bg-secondary" matButton="filled" href="javascript:void(0)" target="_blank">Shop Now</a>
+      </div>
+    </ng-template>
+    }
+  </owl-carousel-o>
+</mat-card>

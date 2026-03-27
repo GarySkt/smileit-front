@@ -1,0 +1,68 @@
+<mat-card class="cardWithShadow mb-0!">
+  <mat-card-content>
+    <mat-card-title>Recent Sales Orders</mat-card-title>
+    <div class="relative overflow-auto">
+
+      <mat-table [dataSource]="salesOrders" class="mat-elevation-z1 min-w-full">
+
+        <!-- Product -->
+        <ng-container matColumnDef="product">
+          <mat-header-cell *matHeaderCellDef> Product </mat-header-cell>
+          <mat-cell *matCellDef="let order" class="whitespace-nowrap">
+            <div class="flex flex-row items-center self-stretch gap-3">
+              <img [src]="order.image" alt="{{ order.product }}" class="size-12! rounded-lg object-cover" />
+              <div class="line-clamp-2 whitespace-normal w-full max-w-[215px] leading-[20px] font-medium">{{
+                order.product }}</div>
+            </div>
+          </mat-cell>
+        </ng-container>
+
+        <!-- Customer -->
+        <ng-container matColumnDef="customer">
+          <mat-header-cell *matHeaderCellDef> Customer </mat-header-cell>
+          <mat-cell *matCellDef="let order" class="whitespace-nowrap">
+            {{ order.customer }}
+          </mat-cell>
+        </ng-container>
+
+        <!-- Qty -->
+        <ng-container matColumnDef="qty">
+          <mat-header-cell *matHeaderCellDef> Qty </mat-header-cell>
+          <mat-cell *matCellDef="let order" class="whitespace-nowrap">{{ order.qty }} Pcs</mat-cell>
+        </ng-container>
+
+        <!-- Status -->
+        <ng-container matColumnDef="status">
+          <mat-header-cell *matHeaderCellDef> Status </mat-header-cell>
+          <mat-cell *matCellDef="let order" class="whitespace-nowrap">
+            <span
+              class="status text-{{ order.color }} bg-light-{{ order.color }} text-xs font-medium px-2 py-1 rounded-full"
+              [ngClass]="order.status.toLowerCase()">
+              {{ order.status }}
+            </span>
+          </mat-cell>
+        </ng-container>
+
+        <!-- Payment -->
+        <ng-container matColumnDef="payment">
+          <mat-header-cell *matHeaderCellDef> Payment </mat-header-cell>
+          <mat-cell *matCellDef="let order" class="flex flex-row items-center self-stretch gap-1 whitespace-nowrap">
+            <i class="iconify text-xl payment-icon" [attr.data-icon]="order.icon"></i>
+            {{ order.paymentMethod }}
+          </mat-cell>
+        </ng-container>
+
+        <!-- Total -->
+        <ng-container matColumnDef="total">
+          <mat-header-cell *matHeaderCellDef> Total </mat-header-cell>
+          <mat-cell *matCellDef="let order" class="whitespace-nowrap">
+            ${{ order.total }}.00
+          </mat-cell>
+        </ng-container>
+
+        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+        <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+      </mat-table>
+    </div>
+  </mat-card-content>
+</mat-card>

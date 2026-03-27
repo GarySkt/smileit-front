@@ -1,0 +1,88 @@
+<div class="p-6 space-y-6 animate-in fade-in duration-500">
+  <!-- Header & Controls -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+    <div>
+      <h1 class="text-3xl font-bold bg-linear-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Agenda de Citas</h1>
+      <p class="text-slate-500 dark:text-slate-400 mt-1">Organiza y supervisa las citas programadas.</p>
+    </div>
+    
+    <div class="flex flex-wrap items-center gap-2">
+      <!-- View Switcher -->
+      <div class="inline-flex bg-slate-100 dark:bg-slate-700 p-1 rounded-xl">
+        <button (click)="setView(CalendarView.Month)" 
+                [class.bg-white]="view() === CalendarView.Month"
+                [class.shadow-sm]="view() === CalendarView.Month"
+                class="px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-200">Mes</button>
+        <button (click)="setView(CalendarView.Week)" 
+                [class.bg-white]="view() === CalendarView.Week"
+                [class.shadow-sm]="view() === CalendarView.Week"
+                class="px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-200">Semana</button>
+        <button (click)="setView(CalendarView.Day)" 
+                [class.bg-white]="view() === CalendarView.Day"
+                [class.shadow-sm]="view() === CalendarView.Day"
+                class="px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-200">Día</button>
+      </div>
+
+      <div class="h-8 w-px bg-slate-200 dark:bg-slate-600 mx-2 hidden md:block"></div>
+
+      <!-- Navigation -->
+      <div class="flex items-center gap-1">
+        <button mwlCalendarPreviousView [view]="view()" [(viewDate)]="viewDate" (viewDateChange)="closeOpenMonthViewDay()"
+                class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors">
+          <i-tabler name="chevron-left" class="w-5 h-5"></i-tabler>
+        </button>
+        <button mwlCalendarToday [(viewDate)]="viewDate"
+                class="px-4 py-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg text-sm font-bold transition-colors">Hoy</button>
+        <button mwlCalendarNextView [view]="view()" [(viewDate)]="viewDate" (viewDateChange)="closeOpenMonthViewDay()"
+                class="p-2 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-lg transition-colors">
+          <i-tabler name="chevron-right" class="w-5 h-5"></i-tabler>
+        </button>
+      </div>
+
+      <button class="flex items-center gap-2 px-6 py-2 bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl shadow-lg shadow-blue-200 dark:shadow-none transition-all duration-200 transform hover:scale-[1.02] font-semibold ml-auto md:ml-4">
+        <i-tabler name="plus" class="w-5 h-5"></i-tabler>
+        Nueva Cita
+      </button>
+    </div>
+  </div>
+
+  <!-- Calendar Title -->
+  <div class="text-center">
+    <h2 class="text-2xl font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wide">
+      {{ viewDate() | calendarDate:(view() + 'ViewTitle'):'en' }}
+    </h2>
+  </div>
+
+  <!-- Calendar Content -->
+  <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 p-4 transition-all duration-500 overflow-hidden">
+    @if (store.loading()) {
+      <div class="flex flex-col items-center justify-center py-40 animate-pulse">
+        <div class="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+        <p class="mt-4 text-slate-500 font-medium italic">Sincronizando agenda...</p>
+      </div>
+    } @else {
+      <div [ngSwitch]="view()">
+        <mwl-calendar-month-view
+          *ngSwitchCase="CalendarView.Month"
+          [viewDate]="viewDate()"
+          [events]="mappedEvents()"
+          [activeDayIsOpen]="false"
+          (dayClicked)="dayClicked($event.day)"
+        >
+        </mwl-calendar-month-view>
+        <mwl-calendar-week-view
+          *ngSwitchCase="CalendarView.Week"
+          [viewDate]="viewDate()"
+          [events]="mappedEvents()"
+        >
+        </mwl-calendar-week-view>
+        <mwl-calendar-day-view
+          *ngSwitchCase="CalendarView.Day"
+          [viewDate]="viewDate()"
+          [events]="mappedEvents()"
+        >
+        </mwl-calendar-day-view>
+      </div>
+    }
+  </div>
+</div>

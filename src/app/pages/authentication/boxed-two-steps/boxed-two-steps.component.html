@@ -1,0 +1,62 @@
+<div class="gap-2 flex flex-auto flex-col self-stretch justify-between min-h-full">
+  <div class="min-h-[calc(100vh-70px)] flex flex-auto flex-col self-stretch justify-center p-2">
+    <div class="w-full max-w-md flex justify-center mx-auto">
+      <mat-card class="relative w-full overflow-hidden mb-0!">
+        <div class="grid grid-cols-1">
+          <div class="relative p-7.5 flex flex-auto flex-col self-stretch justify-center gap-7.5">
+            <app-branding class="m-0 flex justify-center"></app-branding>
+            <span class="block text-sm text-center">We sent a verification code to your mobile. Enter the code from
+              the
+              mobile in the field below.</span>
+            <span class="font-semibold block text-center">******1234</span>
+
+            <form>
+              <mat-label class="text-sm font-semibold mb-3 block">Type your 6 digits security code</mat-label>
+              <div class="grid grid-cols-12 gap-4">
+                <div class="col-span-2">
+                  <mat-form-field appearance="outline" class="w-full" color="primary">
+                    <input matInput />
+                  </mat-form-field>
+                </div>
+                <div class="col-span-2">
+                  <mat-form-field appearance="outline" class="w-full" color="primary">
+                    <input matInput />
+                  </mat-form-field>
+                </div>
+                <div class="col-span-2">
+                  <mat-form-field appearance="outline" class="w-full" color="primary">
+                    <input matInput />
+                  </mat-form-field>
+                </div>
+                <div class="col-span-2">
+                  <mat-form-field appearance="outline" class="w-full" color="primary">
+                    <input matInput />
+                  </mat-form-field>
+                </div>
+                <div class="col-span-2">
+                  <mat-form-field appearance="outline" class="w-full" color="primary">
+                    <input matInput />
+                  </mat-form-field>
+                </div>
+                <div class="col-span-2">
+                  <mat-form-field appearance="outline" class="w-full" color="primary">
+                    <input matInput />
+                  </mat-form-field>
+                </div>
+              </div>
+
+              <a [routerLink]="['/dashboards/dashboard1']" mat-flat-button color="primary" class="w-full">
+                Verify My Account
+              </a>
+
+            </form>
+            <span class="font-medium block text-sm">Didn't get the code?
+              <a [routerLink]="['/dashboards/dashboard1']" class="no-underline text-primary font-medium">Resend</a>
+            </span>
+          </div>
+        </div>
+      </mat-card>
+    </div>
+  </div>
+  <app-footer class="w-full"></app-footer>
+</div>

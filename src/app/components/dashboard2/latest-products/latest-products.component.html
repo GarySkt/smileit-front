@@ -1,0 +1,22 @@
+<mat-card class="cardWithShadow mb-0!">
+  <mat-card-content>
+    <mat-card-title class="text-lg mb-2!">Latest Products</mat-card-title>
+
+    <ul class="list-unstyled m-0">
+      @for(stat of stats; track stat.title) {
+      <li class="flex flex-row items-center self-stretch justify-between py-3 border-b border-border">
+        <div class="flex flex-row items-center self-stretch gap-4">
+          <img [src]="stat.img" alt="product" width="40" height="40" class="rounded-lg object-cover">
+          <div>
+            <h6 class="text-sm">{{ stat.title }}</h6>
+
+          </div>
+        </div>
+        <p class="text-muted my-0 text-sm">
+          {{ stat.subtitle }}
+        </p>
+      </li>
+      }
+    </ul>
+  </mat-card-content>
+</mat-card>

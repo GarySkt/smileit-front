@@ -1,0 +1,128 @@
+<div class="p-6 space-y-6 animate-in fade-in duration-500">
+  <!-- Header -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-800 p-6 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700">
+    <div>
+      <h1 class="text-3xl font-bold bg-linear-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">Gestión de Pacientes</h1>
+      <p class="text-slate-500 dark:text-slate-400 mt-1">Administra el historial y datos de tus pacientes dentales.</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <button (click)="onRefresh()" 
+              class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-650 transition-all duration-200 text-slate-700 dark:text-slate-200 font-medium">
+        <i-tabler name="refresh" class="w-5 h-5"></i-tabler>
+        Actualizar
+      </button>
+      <button (click)="onAdd()" 
+              class="flex items-center gap-2 px-6 py-2 bg-linear-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white rounded-xl shadow-lg shadow-indigo-200 dark:shadow-none transition-all duration-200 transform hover:scale-[1.02] font-semibold">
+        <i-tabler name="plus" class="w-5 h-5"></i-tabler>
+        Nuevo Paciente
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  @if (store.loading()) {
+    <div class="flex flex-col items-center justify-center py-20 animate-pulse">
+      <div class="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+      <p class="mt-4 text-slate-500 font-medium italic">Cargando datos de pacientes...</p>
+    </div>
+  } @else if (store.error()) {
+    <!-- Error State -->
+    <div class="bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800 p-6 rounded-2xl flex items-center gap-4 animate-in slide-in-from-top-4">
+      <div class="p-3 bg-red-100 dark:bg-red-800/40 rounded-full text-red-600 dark:text-red-400">
+        <i-tabler name="alert-circle" class="w-8 h-8"></i-tabler>
+      </div>
+      <div>
+        <h3 class="text-lg font-bold text-red-800 dark:text-red-300">Hubo un error</h3>
+        <p class="text-red-600 dark:text-red-400">{{ store.error() }}</p>
+      </div>
+    </div>
+  } @else {
+    <!-- Content Card -->
+    <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-700 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-700/50 border-b border-slate-100 dark:border-slate-700">
+              <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Nombre Completo</th>
+              <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">DNI / Identificación</th>
+              <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Teléfono</th>
+              <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Edad</th>
+              <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Estado</th>
+              <th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-50 dark:divide-slate-700">
+            @for (patient of store.patients(); track patient.id) {
+              <tr class="hover:bg-slate-50/50 dark:hover:bg-slate-750 transition-colors group cursor-pointer" (click)="onSelect(patient)">
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-linear-to-br from-indigo-100 to-violet-100 dark:from-indigo-900/30 dark:to-violet-900/30 flex items-center justify-center text-indigo-600 dark:text-indigo-400 font-bold">
+                      {{ (patient.name?.[0] || '') + (patient.last_name?.[0] || '') }}
+                    </div>
+                    <div>
+                      <div class="font-bold text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                        {{ patient.name }} {{ patient.last_name }}
+                      </div>
+                      <div class="text-xs text-slate-500 dark:text-slate-400">{{ patient.user_id || 'ID: ' + (patient.id | slice:0:8) }}</div>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-6 py-4 font-medium text-slate-600 dark:text-slate-400">
+                  {{ patient.dni || 'No asignado' }}
+                </td>
+                <td class="px-6 py-4">
+                  <div class="flex items-center gap-2 text-slate-600 dark:text-slate-400">
+                    <i-tabler name="phone" class="w-4 h-4 opacity-50"></i-tabler>
+                    {{ patient.phone || 'N/A' }}
+                  </div>
+                </td>
+                <td class="px-6 py-4 text-slate-600 dark:text-slate-400">
+                  {{ patient.age ? patient.age + ' años' : '--' }}
+                </td>
+                <td class="px-6 py-4">
+                  <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs font-bold rounded-full border border-green-200 dark:border-green-800">
+                    Activo
+                  </span>
+                </td>
+                <td class="px-6 py-4 text-right">
+                  <div class="flex items-center justify-end gap-2 transition-opacity">
+                    <button (click)="$event.stopPropagation(); onEdit(patient)" 
+                            class="p-2 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-lg transition-colors" title="Editar">
+                      <i-tabler name="edit" class="w-5 h-5"></i-tabler>
+                    </button>
+                    <button (click)="$event.stopPropagation(); onDelete(patient)" 
+                            class="p-2 hover:bg-red-50 dark:hover:bg-red-900/30 text-red-600 dark:text-red-400 rounded-lg transition-colors" title="Eliminar">
+                      <i-tabler name="trash" class="w-5 h-5"></i-tabler>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="6" class="px-6 py-20 text-center">
+                  <div class="flex flex-col items-center gap-4 text-slate-400">
+                    <i-tabler name="users" class="w-16 h-16 opacity-20"></i-tabler>
+                    <p class="text-lg font-medium">No se encontraron pacientes registrados.</p>
+                    <button class="text-indigo-600 dark:text-indigo-400 font-bold hover:underline">Registrar el primer paciente</button>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      
+      <!-- Pagination Placeholder -->
+      <div class="px-6 py-4 bg-slate-50/50 dark:bg-slate-700/30 border-t border-slate-100 dark:border-slate-700 flex items-center justify-between">
+        <div class="text-sm text-slate-500 dark:text-slate-400">
+          Mostrando {{ store.patients().length }} pacientes
+        </div>
+        <div class="flex items-center gap-2">
+          <button disabled class="p-2 text-slate-400 cursor-not-allowed"><i-tabler name="chevron-left"></i-tabler></button>
+          <button class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center font-bold">1</button>
+          <button disabled class="p-2 text-slate-400 cursor-not-allowed"><i-tabler name="chevron-right"></i-tabler></button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

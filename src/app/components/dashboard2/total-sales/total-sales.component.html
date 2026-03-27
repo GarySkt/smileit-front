@@ -1,0 +1,32 @@
+<mat-card class="cardWithShadow mb-0!">
+  <mat-card-content>
+    <div class="grid grid-cols-12 gap-6 items-end">
+      <div class="col-span-12 lg:col-span-6">
+        <div class="flex flex-auto flex-col self-stretch gap-12">
+          <div>
+            <p class="m-0 text-sm text-muted">Total Sales</p>
+            <mat-card-title class="text-lg">WrapPixel Store</mat-card-title>
+          </div>
+          <div class="flex flex-auto flex-col self-stretch gap-2">
+            <h3 class="text-[28px]">$98,452.76</h3>
+            <div class="flex flex-row items-center self-stretch gap-1">
+              <span
+                class="rounded-full size-5! bg-light-success text-success flex flex-row items-center self-stretch justify-center">
+                <i class="iconify text-sm" data-icon="solar:arrow-up-line-duotone"></i>
+              </span>
+              <h6 class="text-xs text-success">+32.8%</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-12 lg:col-span-6">
+        <apx-chart class="w-full" [series]="totalsalesChart.series" [chart]="totalsalesChart.chart"
+          [colors]="totalsalesChart.colors" [dataLabels]="totalsalesChart.dataLabels" [legend]="totalsalesChart.legend"
+          [tooltip]="totalsalesChart.tooltip" [plotOptions]="totalsalesChart.plotOptions" [grid]="totalsalesChart.grid"
+          [fill]="totalsalesChart.fill" [xaxis]="totalsalesChart.xaxis" [yaxis]="totalsalesChart.yaxis"
+          [labels]="totalsalesChart.labels" [stroke]="totalsalesChart.stroke">
+        </apx-chart>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

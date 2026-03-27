@@ -1,0 +1,23 @@
+<mat-card class="cardWithShadow mb-0!">
+  <mat-card-content>
+    <div class="grid grid-cols-12 gap-6 items-center">
+      <div class="col-span-7">
+        <div class="flex flex-auto flex-col self-stretch gap-2">
+          <p class="text-sm text-muted m-0">Total Sales</p>
+          <mat-card-title class="text-2xl!">$45,320.75</mat-card-title>
+          <div class="flex flex-row items-center self-stretch gap-2">
+            <p class="text-sm text-muted m-0">+$1,470</p>
+            <span class="badge bg-light-success px-2 py-1 rounded-full text-success text-xs font-medium">+18%</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-5">
+        <apx-chart class="w-full" [series]="salesChart.series" [chart]="salesChart.chart" [colors]="salesChart.colors"
+          [dataLabels]="salesChart.dataLabels" [legend]="salesChart.legend" [tooltip]="salesChart.tooltip"
+          [plotOptions]="salesChart.plotOptions" [grid]="salesChart.grid" [xaxis]="salesChart.xaxis"
+          [yaxis]="salesChart.yaxis" [labels]="salesChart.labels" [stroke]="salesChart.stroke">
+        </apx-chart>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

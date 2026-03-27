@@ -1,0 +1,35 @@
+/* Appointments Calendar Styles */
+@reference "../../../globals.css";
+
+:host {
+  display: block;
+}
+
+/* Custom Calendar Adjustments for Tailwind 4 / NiceDash */
+.cal-month-view {
+  @apply bg-white dark:bg-slate-800 border-slate-100 dark:border-slate-700 rounded-xl overflow-hidden;
+}
+
+.cal-header {
+  @apply font-bold text-slate-600 dark:text-slate-300 py-4 bg-slate-50 dark:bg-slate-900/50 border-b border-slate-100 dark:border-slate-700;
+}
+
+.cal-day-cell {
+  @apply min-h-[120px] transition-colors duration-200 border-slate-100 dark:border-slate-700;
+}
+
+.cal-day-cell:hover {
+  @apply bg-blue-50/50 dark:bg-blue-900/20;
+}
+
+.cal-event {
+  @apply rounded-lg py-1 px-2 text-xs font-semibold shadow-xs border-l-4 border-blue-500 bg-blue-50 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300;
+}
+
+.cal-day-badge {
+  @apply bg-blue-600 text-white;
+}
+
+.cal-today {
+  @apply bg-blue-50/30 dark:bg-blue-900/10;
+}

@@ -1,0 +1,24 @@
+<mat-card class="cardWithShadow mb-0!">
+  <mat-card-content>
+    <div class="grid grid-cols-12 gap-6 items-center">
+      <div class="col-span-7">
+        <div class="flex flex-auto flex-col self-stretch gap-2">
+          <p class="text-sm text-muted m-0">Total Profit</p>
+          <mat-card-title class="text-2xl!">$18,260.50</mat-card-title>
+          <div class="flex flex-row items-center self-stretch gap-2">
+            <p class="text-sm text-muted m-0">-$680</p>
+            <span class="badge bg-light-error px-2 py-1 rounded-full text-error text-xs font-medium">+14%</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-span-5">
+        <apx-chart class="w-full" [series]="totalprofitChart.series" [chart]="totalprofitChart.chart"
+          [colors]="totalprofitChart.colors" [dataLabels]="totalprofitChart.dataLabels"
+          [legend]="totalprofitChart.legend" [tooltip]="totalprofitChart.tooltip"
+          [plotOptions]="totalprofitChart.plotOptions" [grid]="totalprofitChart.grid" [xaxis]="totalprofitChart.xaxis"
+          [yaxis]="totalprofitChart.yaxis" [labels]="totalprofitChart.labels" [stroke]="totalprofitChart.stroke">
+        </apx-chart>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>
